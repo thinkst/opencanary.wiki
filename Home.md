@@ -3,6 +3,14 @@ Thanks for taking an interest in OpenCanary. We are excited to share this work w
 
 ## FAQ
 
+### How do I start Opencanary on startup?
+We have had discussions about this in the issue thread over [here](https://github.com/thinkst/opencanary/issues/73). It may be useful to read through it as there are a few interesting solutions that folks suggested. 
+
+I have included a default `opencanary.service` file in the OpenCanary repo. If you would like to go this route simply follow these steps (please ensure you have run `opencanaryd --start` once to get the config setup to how you want it):
+1. copy the service file into `/etc/systemd/system/opencanary.service`.
+2. edit `/etc/systemd/system/opencanary.service` and add the full path of your virtual environment; replacing the `<VIRTUAL_ENV_PATH>` in the service file.
+3. reboot your system and check that `opencanaryd` is starting on start-up. You can check using `systemctl status opencanary`.
+
 ### I'm receiving alerts on port `631` from `127.0.0.1`
 Port `631` is the default port for the CUPS (standards-based, open source printing system). We found that installing the CUPS service stopped the port 631 scans coming from `127.0.0.1`. 
 
