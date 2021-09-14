@@ -1,6 +1,19 @@
 # Welcome to the OpenCanary wiki!
 Thanks for taking an interest in OpenCanary. We are excited to share this work with everyone and hope that you will be encouraged to contribute. 
 
+## Getting File Share (Samba) Working
+Please note that there are many different versions of Samba and many different versions of OS on which Samba runs (differently). So we'll go through setting it up on Ubuntu 20.04, but will add debugging steps that could be applied generally.
+
+Samba and Opencanary work together by:
+1. adding audit events to Samba file share accesses (on file open only)
+2. logging these audit events to rsyslog
+3. writing Samba specific audit event logs to a file
+4. Opencanary monitoring that file and parsing the information
+
+The above points are each points that we need to ensure are working when setting up our `smb` for Opencanary (and debugging it).
+
+
+
 ## FAQ
 
 ### How do I start Opencanary on startup?
