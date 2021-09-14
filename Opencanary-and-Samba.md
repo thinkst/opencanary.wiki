@@ -1,5 +1,7 @@
 # Setting up Opencanary with Samba (File Share)
-Please note that there are many different versions of Samba and many different versions of OS on which Samba runs (differently). So we'll go through setting it up on Ubuntu 20.04, but will add debugging steps that could be applied generally.
+Please note that there are many different versions of Samba and many different versions of OS on which Samba runs (differently). 
+
+So we'll go through setting it up on Ubuntu 20.04, but will add debugging steps that could be applied generally.
 
 ## Architecture Overview
 Samba and Opencanary work together by:
@@ -9,6 +11,19 @@ Samba and Opencanary work together by:
 4. Opencanary monitoring that file and parsing the information
 
 The above points are each points that we need to ensure are working when setting up our `smb` for Opencanary (and debugging it).
+
+## Useful commands before we start
+When setting this all up, we will be getting a few services to work together (Samba, rsyslog, Opencanary). Below are some commands to use to restart the services once you have changed some configuration files:
+```
+# Restart Rsyslog/Syslog
+sudo systemctl restart rsyslog
+sudo systemctl restart syslog
+
+# Restart Samba
+sudo smbcontrol all reload-config
+sudo systemctl restart smbd
+sudo systemctl restart nmbd
+```
 
 ## Get Samba ready
 Lets get your Samba setup right first; check that it is working as expected, then move on.
@@ -21,7 +36,7 @@ For this example, ill use the following (please note you can change these as you
 Please customise these as you see fit. 
 1. create directory: `mkdir /home/ubuntu/samba` and set correct permissions: `chown ubuntu:ubuntu /home/ubuntu/samba`.
 2. create a file inside: `touch /home/ubuntu/samba/testing.txt` 
-2. edit your default `smb.conf` file (found in `/etc/samba/smb.conf` on Ubuntu)
+3. edit your default `smb.conf` file (found in `/etc/samba/smb.conf` on Ubuntu) to match ours:
 ```
 [global]
    workgroup = WORKGROUP
@@ -55,3 +70,13 @@ Please customise these as you see fit.
    read only = yes
    browseable = yes
 ```
+
+4. Restart Samba and ensure you can browse to your Samba share.
+
+## Configuring rsyslogd
+1. edit rsyslogd configuration: `vi /etc/rsyslog.conf` and add the line `local7.*        /var/log/samba-audit.log`
+2. create that audit log: `touch /var/log/samba-audit.log`
+3. change permissions for the log: `chown syslog:adm /var/log/samba-audit.log`
+4. restart rsyslogd/syslog
+
+## Tying it all together with Opencanary
