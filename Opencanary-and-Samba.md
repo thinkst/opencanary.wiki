@@ -1,6 +1,8 @@
 # Setting up Opencanary with Samba (File Share)
 Please note that there are many different versions of Samba and many different versions of OS on which Samba runs (differently). 
 
+The Samba OpenCanary module monitors a log file produced by the Samba full_audit VFS module.
+
 So we'll go through setting it up on Ubuntu 20.04, but will add debugging steps that could be applied generally.
 
 ## Architecture Overview
