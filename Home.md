@@ -19,5 +19,10 @@ Port `631` is the default port for the CUPS (standards-based, open source printi
 
 Another solution was to add the line `load printers = no` to your Samba configuration file (`/etc/samba/smb.conf`).
 
+### Opencanaryd not found
+We have seen that in some cases the environment that you install your Opencanary into via pip does not place `opencanaryd` into the $PATH. You will need to find where your installed Opencanary. We highly recommend creating a virtual environment for it (using `virtualenv env`) and installing your Opencanary into that environment (using `pip install opencanary` once you have activated the virtual environment using `. env/bin/activate`).
+
+If you avoiding a virtual environment, please check your $PATH variable and ensure that `opencanaryd` is in one of the $PATH directories; otherwise add it.
+
 ### I'm receiving iptables errors on Debian 11+ 
 We have seen that Debian 11+ has nftables by default and not iptables. Our OpenCanary implementation uses iptables for the `portscan` service. In order to fix this, we would recommend removing nftables and installing iptables.
