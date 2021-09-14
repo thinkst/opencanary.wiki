@@ -88,3 +88,23 @@ Please customise these as you see fit.
 1. Make sure you have setup logging or alerting for your Opencanary. We are going to want to make sure that information is coming through.
 2. Navigate to your Samba File Share and open a file inside.
 3. Check that that file open share event comes through.
+
+# Debugging Samba and Opencanary
+So you went through the above steps, and you got nothing! Lets attack this step by step.
+
+### I can't access the Samba share
+Straight away this is a Samba issue before anything else. Opencanary will only report on accessed files on your Samba share. So we need to make sure that the Samba File Share is accessible.
+
+Double check these:
+- Samba is running: `$ ps aux | grep smbd` or `$ systemctl status smbd`. In both cases you should be able to clearly see they are running/active.
+- Ensure network connectivity from the workstation you trying to access the file share from: `$ ping <ip of opencanary server>`. If you are running this in the cloud, please ensure you have allowed traffic to port 139 and 445 (for Samba File Share).
+
+### I can access Samba File Share but I dont see Opencanary reporting it
+This is a broader problem space. Lets try narrow it down.
+
+So lets access a file in our Samba and then check the following:
+- check `/var/log/samba-audit.log`; you should see a couple log lines like:
+```
+Sep 14 08:13:13 OpenSourceDevMachine smbd_audit: guest|<ATTACKER IP>|<OPENCANARY IP>|<ATTACK MACHINE NAME>|myshare|srv01|SMB3_11|OSX|2021/09/14 08:13:13|SRV01|pread_send|ok|/home/ubuntu/samba/README.md
+Sep 14 08:13:13 OpenSourceDevMachine smbd_audit: guest|<ATTACK IP>|<OPENCANARY IP>|<ATTACK MACHINE NAME>|myshare|srv01|SMB3_11|OSX|2021/09/14 08:13:13|SRV01|pread_recv|ok|/home/ubuntu/samba/README.md
+```
