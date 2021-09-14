@@ -103,8 +103,27 @@ Double check these:
 This is a broader problem space. Lets try narrow it down.
 
 So lets access a file in our Samba and then check the following:
-- check `/var/log/samba-audit.log`; you should see a couple log lines like:
+#### 1. check `/var/log/samba-audit.log`; you should see a couple log lines like:
 ```
 Sep 14 08:13:13 OpenSourceDevMachine smbd_audit: guest|<ATTACKER IP>|<OPENCANARY IP>|<ATTACK MACHINE NAME>|myshare|srv01|SMB3_11|OSX|2021/09/14 08:13:13|SRV01|pread_send|ok|/home/ubuntu/samba/README.md
 Sep 14 08:13:13 OpenSourceDevMachine smbd_audit: guest|<ATTACK IP>|<OPENCANARY IP>|<ATTACK MACHINE NAME>|myshare|srv01|SMB3_11|OSX|2021/09/14 08:13:13|SRV01|pread_recv|ok|/home/ubuntu/samba/README.md
 ```
+If there aren't any logs in there, we know that Samba is logging the actions. Now to narrow it down to Samba or rsyslog. Please double that you have created the file `/var/log/samba-audit.log` and changed its permissions such that rsyslog can write to the file.
+
+#### 2. I can see logs in `/var/log/samba-audit.log`; lets confirm your Opencanary is configured properly:
+- run `opencanaryd --dev`. This runs your opencanary in the foreground and will show you which `opencanary.conf` is being used.
+```
+$ opencanaryd --dev
+Removing stale pidfile /home/ubuntu/twistd.pid
+** We hope you enjoy using OpenCanary. For more open source Canary goodness, head over to canarytokens.org. **
+[-] Failed to open opencanary.conf for reading ([Errno 2] No such file or directory: 'opencanary.conf')
+[-] Failed to open /root/.opencanary.conf for reading ([Errno 2] No such file or directory: '/root/.opencanary.conf')
+[-] Using config file: /etc/opencanaryd/opencanary.conf
+```
+Also it will show you which services are starting up. Please ensure you see `CanarySamba` is starting up. If it isn't, we know we need to navigate to the config file the our Opencanary process is using and enable Samba (`"smb.enabled": true`).
+- Samba is enabled. Lets check the file path that it is looking at. So run this command (sub in the location of your Opencanary config):
+```
+$ cat /etc/opencanaryd/opencanary.conf | grep "smb.auditfile"
+    "smb.auditfile": "/var/log/samba-audit.log",
+```
+Please confirm that that path is the same path as we checked in 1) for the Samba logging.
