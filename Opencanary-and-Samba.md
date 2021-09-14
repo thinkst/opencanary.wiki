@@ -1,0 +1,1 @@
+# Setting up Opencanary with Samba
