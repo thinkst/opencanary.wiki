@@ -80,3 +80,11 @@ Please customise these as you see fit.
 4. restart rsyslogd/syslog
 
 ## Tying it all together with Opencanary
+1. enable Samba monitoring by editing your `/etc/opencanaryd/opencanary.conf` (or whichever conf file you are using) and editing `"smb.enabed": true`.
+2. ensure that your `smb` service is pointing at the correct log file: `"smb.auditfile": "/var/log/samba-audit.log",`
+3. start your Opencanary: `opencanaryd --start`
+
+## Testing it all.
+1. Make sure you have setup logging or alerting for your Opencanary. We are going to want to make sure that information is coming through.
+2. Navigate to your Samba File Share and open a file inside.
+3. Check that that file open share event comes through.
