@@ -17,7 +17,7 @@ I have included a default `opencanary.service` file in the OpenCanary repo. If y
 ### I'm receiving alerts on port `631` from `127.0.0.1`
 Port `631` is the default port for the CUPS (standards-based, open source printing system). We found that installing the CUPS service stopped the port 631 scans coming from `127.0.0.1`. 
 
-Another solution was to add the line `load printers = no` to your Samba configuration file (`/etc/samba/smb.conf`).
+Another solution was to add the line `load printers = no` to your Samba configuration file (`/etc/samba/smb.conf`). You can read about it over [here](https://wiki.samba.org/index.php/Setting_up_Samba_as_a_Print_Server#Disabling_the_Automatic_Printer_Sharing)
 
 ### Opencanaryd not found
 We have seen that in some cases the environment that you install your Opencanary into via pip does not place `opencanaryd` into the $PATH. You will need to find where your installed Opencanary. We highly recommend creating a virtual environment for it (using `virtualenv env`) and installing your Opencanary into that environment (using `pip install opencanary` once you have activated the virtual environment using `. env/bin/activate`).
