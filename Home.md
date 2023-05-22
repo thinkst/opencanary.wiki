@@ -3,10 +3,10 @@ Thanks for taking an interest in OpenCanary. We are excited to share this work w
 
 ## FAQ
 
-### How do I get Opencanary and Samba to work?
+### How do I get OpenCanary and Samba to work?
 Please head over to our dedicated page on this topic over [here](https://github.com/thinkst/opencanary/wiki/Opencanary-and-Samba).
 
-### How do I start Opencanary on startup?
+### How do I start OpenCanary on startup?
 We have had discussions about this in the issue thread over [here](https://github.com/thinkst/opencanary/issues/73). It may be useful to read through it as there are a few interesting solutions that folks suggested. 
 
 I have included a default `opencanary.service` file in the OpenCanary repo. If you would like to go this route simply follow these steps (please ensure you have run `opencanaryd --start` once to get the config setup to how you want it):
@@ -15,14 +15,18 @@ I have included a default `opencanary.service` file in the OpenCanary repo. If y
 3. reboot your system and check that `opencanaryd` is starting on start-up. You can check using `systemctl status opencanary`.
 
 ### I'm receiving alerts on port `631` from `127.0.0.1`
-Port `631` is the default port for the CUPS (standards-based, open source printing system). We found that installing the CUPS service stopped the port 631 scans coming from `127.0.0.1`. 
-
-Another solution was to add the line `load printers = no` to your Samba configuration file (`/etc/samba/smb.conf`). You can read about it over [here](https://wiki.samba.org/index.php/Setting_up_Samba_as_a_Print_Server#Disabling_the_Automatic_Printer_Sharing)
+Port `631` is the default port for the CUPS (standards-based, open source printing system). We found a few workarounds:
+1. installing the CUPS service stopped the port 631 scans coming from `127.0.0.1`. 
+2. try `systemctl stop cups && systemctl disable cups`.
+3. add the line `load printers = no` to your Samba configuration file (`/etc/samba/smb.conf`). You can read about it over [here](https://wiki.samba.org/index.php/Setting_up_Samba_as_a_Print_Server#Disabling_the_Automatic_Printer_Sharing)
 
 ### Opencanaryd not found
-We have seen that in some cases the environment that you install your Opencanary into via pip does not place `opencanaryd` into the $PATH. You will need to find where your installed Opencanary. We highly recommend creating a virtual environment for it (using `virtualenv env`) and installing your Opencanary into that environment (using `pip install opencanary` once you have activated the virtual environment using `. env/bin/activate`).
+We have seen that in some cases the environment that you install your OpenCanary into via pip does not place `opencanaryd` into the $PATH. You will need to find where your installed OpenCanary. We highly recommend creating a virtual environment for it (using `virtualenv env`) and installing your OpenCanary into that environment (using `pip install opencanary` once you have activated the virtual environment using `. env/bin/activate`).
 
 If you avoiding a virtual environment, please check your $PATH variable and ensure that `opencanaryd` is in one of the $PATH directories; otherwise add it.
+
+### Portscan not working in Docker
+The `portscan` feature of OpenCanary relies on the use of `iptables`. Docker does not support the use of `iptables` so the `portscan` feature of OpenCanary is currently not supported in the dockerised version of OpenCanary
 
 ### I'm receiving iptables errors on Debian 11+ 
 We have seen that Debian 11+ has nftables by default and not iptables. Our OpenCanary implementation uses iptables for the `portscan` service. In order to fix this, we would recommend removing nftables and installing iptables.
