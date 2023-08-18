@@ -54,10 +54,7 @@ chmod 755 /samba
    log level = 0
    max log size = 100
    panic action = /usr/share/samba/panic-action %d
-   #samba 4
    server role = standalone
-   #samba 3
-   #security = user
    passdb backend = tdbsam
    obey pam restrictions = yes
    unix password sync = no
@@ -66,13 +63,13 @@ chmod 755 /samba
    load printers = no
    vfs object = full_audit
    full_audit:prefix = %U|%I|%i|%m|%S|%L|%R|%a|%T|%D
-   full_audit:success = pread_recv pread_send
+   full_audit:success = flistxattr
    full_audit:failure = none
    full_audit:facility = local7
    full_audit:priority = notice
 [myshare]
    comment = All the stuff!
-   path = /home/ubuntu/samba
+   path = /samba
    guest ok = yes
    read only = yes
    browseable = yes
