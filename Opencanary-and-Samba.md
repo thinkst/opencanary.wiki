@@ -3,7 +3,7 @@ Please note that there are many different versions of Samba and many different v
 
 The Samba OpenCanary module monitors a log file produced by the Samba full_audit VFS module.
 
-So we'll go through setting it up on Ubuntu 20.04, but will add debugging steps that could be applied generally.
+So we'll go through setting it up on Ubuntu 22.04 and using Samba Version 4.15.13, but will add debugging steps that could be applied generally.
 
 ## Architecture Overview
 Samba and Opencanary work together by:
@@ -31,13 +31,18 @@ sudo systemctl restart nmbd
 Lets get your Samba setup right first; check that it is working as expected, then move on.
 
 For this example, ill use the following (please note you can change these as you feel fit):
-- `/home/ubuntu/samba` -> folder that will be visible on the network.
+- `/samba` -> folder that will be visible on the network.
 - `NBDocs` -> Server string
 - `SRV01` -> NetBios named used
 
 Please customise these as you see fit. 
-1. create directory: `mkdir /home/ubuntu/samba` and set correct permissions: `chown ubuntu:ubuntu /home/ubuntu/samba`.
-2. create a file inside: `touch /home/ubuntu/samba/testing.txt` 
+1. create directory and set correct permissions: 
+```
+mkdir /samba
+chown $USER:$USER /samba
+chmod 755 /samba
+```
+2. create a file inside: `touch /samba/testing.txt` 
 3. edit your default `smb.conf` file (found in `/etc/samba/smb.conf` on Ubuntu) to match ours:
 ```
 [global]
@@ -50,7 +55,7 @@ Please customise these as you see fit.
    max log size = 100
    panic action = /usr/share/samba/panic-action %d
    #samba 4
-   server role = standalone server
+   server role = standalone
    #samba 3
    #security = user
    passdb backend = tdbsam
