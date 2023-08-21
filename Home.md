@@ -30,3 +30,6 @@ The `portscan` feature of OpenCanary relies on the use of `iptables`. Docker doe
 
 ### I'm receiving iptables errors on Debian 11+ 
 We have seen that Debian 11+ has nftables by default and not iptables. Our OpenCanary implementation uses iptables for the `portscan` service. In order to fix this, we would recommend removing nftables and installing iptables.
+
+### Dockerised OpenCanary is not reporting the correct IP
+For Dockerised OpenCanary to report the correct IP of the attacker, it must be running on a linux based OS (not Windows or MacOS). The reason for this is that to get the correct IP of the attacker, we need to specify the `host` parameter for Docker's `network_mode`. This allows us to see the traffic straight from the host's interface instead of the traffic being NAT through the Docker network stack. 
