@@ -9,11 +9,12 @@ Currently dockerised OpenCanary does not support `portscan`. This is because `po
 ## Using our Docker OpenCanary image
 1. Navigate into the cloned OpenCanary repo.
 1. Edit the `data/.opencanary.conf` file to enable, disable or customize the services that will run. 
+1. Edit the `ports` section of the `docker-compose.yml` file to enable/disable the desired ports based on the services 
+1. (Optional) If you planning on running Samba, you will need to allow the Docker OpenCanary process to read the `"smb.auditfile"` value (found in your `opencanary.conf`). You can do this by uncommenting the line in the `volumes` section in the `docker-compose.yml`. Keep in mind that is the default `"smb.auditfile"` value.
 1. Run Docker OpenCanary:
    ```bash
    docker compose up latest
    ```
-1. (Optional) If you planning on running Samba, you will need to allow the Docker OpenCanary process to read the `"smb.auditfile"` value (found in your `opencanary.conf`). You can do this by uncommenting the line in the `volumes` section in the `docker-compose.yml`. Keep in mind that is the default `"smb.auditfile"` value.
 
 ## Building and running your own Docker OpenCanary image (with `docker compose`)
 1. Navigate into the cloned OpenCanary repo.
@@ -27,11 +28,12 @@ Currently dockerised OpenCanary does not support `portscan`. This is because `po
     docker compose build stable
     ```
 1. Edit the `data/.opencanary.conf` file to enable, disable or customize the services that will run. 
-1. Run the newly created Docker image, run the following. Keep in mind you will need to expose the ports that your Docker OpenCanary will expect traffic on. You can edit the `docker-compose.yml` and uncomment the ports you need. Now choose between `stable` or `latest` for the below command:
+1. Edit the `ports` section of the `docker-compose.yml` file to enable/disable the desired ports based on the services 
+1. (Optional) If you planning on running Samba, you will need to allow the Docker OpenCanary process to read the `"smb.auditfile"` value (found in your `opencanary.conf`). You can do this by uncommenting the line in the `volumes` section in the `docker-compose.yml`. Keep in mind that is the default `"smb.auditfile"` value.
+1. Run the newly created Docker image, run the following. Choose between `stable` or `latest` for the below command:
     ```bash
     docker compose up latest|stable
     ```
-1. (Optional) If you planning on running Samba, you will need to allow the Docker OpenCanary process to read the `"smb.auditfile"` value (found in your `opencanary.conf`). You can do this by uncommenting the line in the `volumes` section in the `docker-compose.yml`. Keep in mind that is the default `"smb.auditfile"` value.
 
 ## Building and running your own Docker OpenCanary image (with `docker`)
 1. Navigate into the cloned OpenCanary repo.
