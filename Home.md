@@ -7,7 +7,7 @@ Thanks for taking an interest in OpenCanary. We are excited to share this work w
 Please head over to our dedicated page on this topic over [here](https://github.com/thinkst/opencanary/wiki/Opencanary-and-Samba).
 
 ### How do I use Dockerised OpenCanary?
-Please head over to our dedicated page on this topic over [here](https://github.com/thinkst/opencanary/wiki/Opencanary-and-Samba).
+Please head over to our dedicated page on this topic over [here](https://github.com/thinkst/opencanary/wiki/Using-Dockerised-OpenCanary).
 
 ### How do I start OpenCanary on startup?
 We have had discussions about this in the issue thread over [here](https://github.com/thinkst/opencanary/issues/73). It may be useful to read through it as there are a few interesting solutions that folks suggested. 
