@@ -39,7 +39,7 @@ Debian 12 has removed system logging to files such as `/var/log/kern.log` to ins
 The following steps should get you up and running:
 1. Install rsyslog
 ```
-sudo apt update && sudo apt install rsyslogd
+sudo apt update && sudo apt install rsyslog
 ```
 2. Restart rsyslog
 ```
