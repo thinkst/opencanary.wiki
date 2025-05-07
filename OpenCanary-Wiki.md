@@ -34,22 +34,50 @@ The `portscan` feature of OpenCanary relies on the use of `iptables`.
 - Newer versions of Linux based OSes use `nftables` by default and not `iptables`. `nftables` syntax is very different to `iptables` and so the necessary portscan `iptables` rules don't work. In order to fix this, we would recommend removing `nftables` and installing `iptables`.
 
 ### Portscan not working on Debian 12
-Debian 12 has removed system logging to files such as `/var/log/kern.log` to instead use `systemd-journald` (`journalctl`). This means that the logfile that our `portscan` module monitors for `iptables` events doesn't exist.
+Debian 12 has removed system logging to files such as `/var/log/kern.log` to instead use `systemd-journald` (`journalctl`). This means that the logfile that our `portscan` module monitors for `iptables` events doesn't exist. To fix that we need to install `rsyslog` as a middle-man to make the `systemd-journald` logs available in the `/var/log/kern.log` file (this is monitored by OpenCanary)
 
-The following steps should get you up and running:
-1. Install rsyslog
+#### Rsyslog Configuration
+1. Install `rsyslog`
 ```
-sudo apt update && sudo apt install rsyslog
+sudo apt-get update && sudo apt-get install rsyslog
 ```
-2. Restart rsyslog
+2. Edit the configuration file:
 ```
-systemctl restart rsyslog
+sudo nano /etc/rsyslog.conf
 ```
-3. Check that `/var/log/kern.log` exists and is getting messages.
+3. Add the following line in the "global directives" section, to ensure the systemd-journald rsyslog listener is loaded
+```
+module(load="imjournal")
+```
+4. Ensure that the following rule is present in the "rules" section
+```
+kern.* -/var/log/kern.log
+```
+5. Check that `/var/log/kern.log` exists and is getting messages.
 ```
 less /var/log/kern.log
 ```
-4. Make sure that your Opencanary is using the default `portscan.logfile` which is `/var/log/kern.log`.
+6. Restart rsyslog and check for any errors
+```
+sudo systemctl restart rsyslog && sudo systemctl status rsyslog
+```
+7. Make sure that your Opencanary is using the default `portscan.logfile` which is `/var/log/kern.log`.
+
+#### Iptables configuration
+
+The newer `nf_tables` versions are unsupported by OpenCanary, so after configuring `rsyslog` we also need to make the following changes to use `iptables` instead:
+1. Switch from `nf_tables` to legacy `iptables` (persists)
+```
+sudo update-alternatives --set iptables /usr/sbin/iptables-legacy
+```
+2. Specify the iptables path in the opencanary.conf file (if you run into issue try `/usr/sbin/iptables-legacy` instead)
+```
+ "portscan.iptables_path":"/usr/sbin/iptables",
+```
+3. Start OpenCanary
+```
+opencanaryd --start --uid=nobody --gid=nogroup
+```
 
 ### Dockerised OpenCanary is not reporting the correct IP
 For Dockerised OpenCanary to report the correct IP of the attacker, it must be running on a linux based OS (not Windows or MacOS). The reason for this is that to get the correct IP of the attacker, we need to specify the `host` parameter for Docker's `network_mode`. This allows us to see the traffic straight from the host's interface instead of the traffic being NAT through the Docker network stack. 
